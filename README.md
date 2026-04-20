@@ -34,7 +34,7 @@ An `.npmrc` with `legacy-peer-deps=true` is included to work around a minor Reac
 ### 2. Get your API keys
 
 **Linear**
-- Go to Settings → API → Personal API Keys → *Create new key*. Copy the `lin_api_...` value.
+- Go to Settings → Security & access → Personal API keys → *New API key*. Copy the `lin_api_...` value.
 - Get your team ID: visit `https://linear.app/YOUR_WORKSPACE/team/ENG/active` (or similar) and inspect the URL, or run a GraphQL query for `teams { id name }`.
 
 **OpenAI**
