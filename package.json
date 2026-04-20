@@ -1,0 +1,105 @@
+{
+  "name": "voice-to-linear",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@expo-google-fonts/geist": "^0.4.1",
+    "@expo-google-fonts/geist-mono": "^0.4.1",
+    "expo": "~54.0.33",
+    "expo-av": "~16.0.8",
+    "expo-constants": "~18.0.13",
+    "expo-font": "~14.0.11",
+    "expo-haptics": "~15.0.8",
+    "expo-linear-gradient": "~15.0.8",
+    "expo-linking": "~8.0.11",
+    "expo-router": "~6.0.23",
+    "expo-status-bar": "~3.0.9",
+    "langfuse": "^3.38.20",
+    "openai": "^6.34.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.2",
+    "@babel/preset-typescript": "^7.28.5",
+    "@expo/ngrok": "^4.1.3",
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.1.0",
+    "babel-preset-expo": "^55.0.17",
+    "jest": "^30.3.0",
+    "jest-expo": "^55.0.16",
+    "patch-package": "^8.0.1",
+    "postinstall-postinstall": "^2.1.0",
+    "react-test-renderer": "^19.1.0",
+    "typescript": "~5.9.2"
+  },
+  "private": true,
+  "expo": {
+    "install": {
+      "exclude": [
+        "jest",
+        "jest-expo",
+        "@types/jest",
+        "babel-preset-expo"
+      ]
+    }
+  },
+  "jest": {
+    "projects": [
+      {
+        "displayName": "services",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/__tests__/services/**/*.test.ts"
+        ],
+        "transform": {
+          "^.+\\.[jt]sx?$": [
+            "babel-jest",
+            {
+              "presets": [
+                [
+                  "@babel/preset-env",
+                  {
+                    "targets": {
+                      "node": "current"
+                    }
+                  }
+                ],
+                "@babel/preset-typescript"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "displayName": "components",
+        "preset": "jest-expo",
+        "testMatch": [
+          "<rootDir>/__tests__/components/**/*.test.tsx"
+        ],
+        "setupFiles": [
+          "<rootDir>/jest.setup.js"
+        ],
+        "moduleNameMapper": {
+          "^expo/src/winter/runtime(\\.native)?$": "<rootDir>/__mocks__/expo-winter-runtime.js",
+          "^expo/src/winter$": "<rootDir>/__mocks__/expo-winter-runtime.js"
+        },
+        "transformIgnorePatterns": [
+          "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)"
+        ]
+      }
+    ]
+  }
+}
