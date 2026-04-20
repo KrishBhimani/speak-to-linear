@@ -24,8 +24,8 @@ A React Native app that turns a voice recording into one or more Linear issues. 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USER/voice-to-linear.git
-cd voice-to-linear
+git clone https://github.com/KrishBhimani/speak-to-linear.git
+cd speak-to-linear
 npm install
 ```
 
